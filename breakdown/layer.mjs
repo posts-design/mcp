@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Scores a film in layers from a music track you made or have the rights to: the track is split into stems and cut to
 // the film on its bar lines, and the instruments enter and leave with the story. The melody plays alone in the first
-// bar, hi-hats join from the second, kick and bass land on --land with a hit, step out for about two bars with a riser,
-// and come back on --logo with a sting, over the track's closing bars. The opening sits about 6 dB under the landing
+// bar, hi-hats join from the second, kick and bass land on --land with a hit, step out for about two bars, and come
+// back on --logo with a sting, over the track's closing bars. The opening sits about 6 dB under the landing
 // in the finished mix, which is mastered to −16 LUFS.
 //
 //   node layer.mjs <film.mp4> <music> <folder> --land <s> --logo <s> [options]
@@ -10,9 +10,10 @@
 //                                       out to get the film's shot boundaries (marks.jpg) and the track's bar length
 //     --stems scnet|demucs|elevenlabs|<folder> how to split the track (default scnet, the cleanest; demucs is about
 //                                       8 times faster; elevenlabs uses ELEVENLABS_API_KEY)
-//     --open f --hit f --riser f --sting f  accent sounds of your own: a whoosh on the open, a hit on the landing, a
-//                                       riser ending on the logo, a sting on it (any of them)
-//     --accents elevenlabs              make the four accents with ElevenLabs sound effects on your key, kept in
+//     --hit f --sting f                 accent sounds of your own: a hit on the landing, a sting on the logo
+//                                       (--open f and --riser f also place a sound on the open and one ending on the
+//                                       logo, when your person brings one)
+//     --accents elevenlabs              make the hit and the sting with ElevenLabs sound effects on your key, kept in
 //                                       <folder>/accents/ and reused
 //     --no-accents                      no accents
 //     --voice film|<file>               a voice-over or dialogue to keep, on the film's clock: the film's own sound
@@ -45,10 +46,9 @@ import { FONT, esc } from "./lib/svg.mjs";
 const KIT = path.dirname(fileURLToPath(import.meta.url));
 // Where each accent sits, in LU against the music's own loudness (from a mix approved by ear).
 const ACCENT_LU = { open: -11, hit: -7.5, riser: -4.5, sting: -9 };
+// Generated accents are the two short hits only: generated whooshes and risers read as artificial (owner, 2026-11-29).
 const ACCENT_PROMPTS = {
-  open: [1.2, "Airy soft whoosh rising upward, clean and modern, no impact"],
   hit: [1.6, "One clean deep sub bass hit with a short punchy thump, modern, no reverb tail"],
-  riser: [2, "Electro house white noise riser building over two seconds to a sudden cut, filtered sweep upward, no impact at the end"],
   sting: [1.6, "Short bright electronic logo sting: one punchy filtered synth stab with a clean sub thump and a short shimmering tail, modern, no melody"],
 };
 const MELODY_LIFT_TARGET = 4.5;
@@ -113,7 +113,7 @@ runCli(async () => {
   const accentFile = async (name) => {
     if (values["no-accents"]) return null;
     if (values[name]) return path.resolve(values[name]);
-    if (values.accents !== "elevenlabs") return null;
+    if (values.accents !== "elevenlabs" || !ACCENT_PROMPTS[name]) return null;
     const file = path.join(ACC, `${name}.mp3`);
     if (!existsSync(file)) {
       mkdirSync(ACC, { recursive: true });

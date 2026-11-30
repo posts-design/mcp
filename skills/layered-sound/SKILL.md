@@ -1,6 +1,6 @@
 ---
 name: layered-sound
-description: Score a film or video with a music track your person made or holds the rights to. The track is split into stems and its instruments enter and leave with the story: melody alone, hi-hats, kick and bass on the film's turn, a breath before the logo, everything back on it, with four sound accents. Use when someone asks to score, add music to or mix the sound of a launch film, product video or ad they give you, with a track they bring. Not for music they don't hold the rights to, and not for a breakdown video of a film (use sound-breakdown).
+description: Score a film or video with a music track your person made or holds the rights to. The track is split into stems and its instruments enter and leave with the story: melody alone, hi-hats, kick and bass on the film's turn, a breath before the logo, everything back on it, with a hit and a sting. Use when someone asks to score, add music to or mix the sound of a launch film, product video or ad they give you, with a track they bring. Not for music they don't hold the rights to, and not for a breakdown video of a film (use sound-breakdown).
 ---
 
 # Layered sound
@@ -16,10 +16,10 @@ The film's sound is the track, played by its own instruments in turn:
 
 | Where | What plays |
 | --- | --- |
-| The first bar | the melody alone (everything but drums and bass), with a whoosh |
+| The first bar | the melody alone (everything but drums and bass) |
 | From the second bar | hi-hats join: the drums with the kick filtered out |
 | The landing | kick and bass come in, with a hit |
-| About two bars before the logo | kick and bass step out for a breath; a riser ends on the logo |
+| About two bars before the logo | kick and bass step out for a breath |
 | The logo | everything back, over the track's closing bars, with a sting |
 
 The landing falls on one of the track's bar lines and the instruments change on its bars; the cut to the closing
@@ -60,9 +60,10 @@ to −16 LUFS.
   instrumental with clear drums and bass suits the arc; a track with sung lines works when the opening's melody bar
   doesn't land on a line. Without drums or bass, the arc can't play: use
   `--one-track`.
-- **Accents.** Ask once: their own short sounds (`--open` whoosh, `--hit`, `--riser`, `--sting`, any of them),
-  four made with ElevenLabs sound effects on their key (`--accents elevenlabs`, a few seconds of sound on their
-  plan, kept and reused), or none (`--no-accents`).
+- **Accents.** Ask once: their own short sounds (`--hit`, `--sting`, either), the two made with ElevenLabs sound
+  effects on their key (`--accents elevenlabs`, a few seconds of sound on their plan, kept and reused), or none
+  (`--no-accents`). Generated whooshes and risers sound artificial, so the kit makes neither; place one (`--open`,
+  `--riser`) only when your person brings their own and asks for it.
 - **Two marks, in film seconds.** `--land`: the film's first big turn, where kick and bass come in (the product's
   name, its reveal, the first shot of it working). `--logo`: where the logo, lockup or end card appears. If they
   give them, skip to step 4.
@@ -126,7 +127,7 @@ the landing, the track's last bars on the logo) and writes `work/layered.wav`, `
   than −14.
 - **A voice wins.** Music sits 12 dB or more under speech while it plays. If words are still hard to make out, the
   track is too busy in the mids: pick a sparser one rather than ducking deeper.
-- **Accents mark story moments,** the four this skill places, not every move on screen. Never add sounds that
+- **Accents mark story moments,** the hit and the sting, not every move on screen. Never add sounds that
   pretend the product did something (typing, a success chime, a notification) the film doesn't show it doing.
 - **Hits land on the frame.** A hit that lands a frame late reads as a mistake; if a mark moves in the edit, run
   again with the new mark rather than nudging the mix.
