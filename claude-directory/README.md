@@ -163,7 +163,7 @@ reads it makes use credits as usual.
 
 ## Skills
 
-The Claude Code plugin brings eleven skills. Each one takes your agent from a request to a finished result, using the
+The Claude Code plugin brings twelve skills. Each one takes your agent from a request to a finished result, using the
 server for references. Your agent picks one when your request fits, or run it yourself as a slash command, such as
 `/posts-design:launch-brief`. In other agents, copy a skill’s folder into your agent’s skills. With the plugin, you
 don’t need the starter prompts above: the first three skills are fuller versions of them.
@@ -177,6 +177,7 @@ don’t need the starter prompts above: the first three skills are fuller versio
 | [launch-copy](skills/launch-copy/SKILL.md) | The caption for your launch post | Three drafts shaped like real launch captions, or edits to yours | 10× the credits, for wider searches |
 | [og-image](skills/og-image/SKILL.md) | A link preview image for a page | A direction from real OG images, built in your project | 10× the credits, for wider searches |
 | [x-header](skills/x-header/SKILL.md) | An X profile header | A direction from real brand headers, made at 1500×500 | 10× the credits, for wider searches |
+| [creative-process](skills/creative-process/SKILL.md) | To be walked through a launch design from a blank page | Real references shown as pictures, a close copy of the one you like, every detail made yours, then the files to post | Frame-cited breakdowns of the video references you pick |
 | [sound-breakdown](https://github.com/posts-design/mcp/blob/main/skills/sound-breakdown/SKILL.md) | A sound breakdown of a film you give it | The film over an editor’s timeline of itself, rendered on your machine | Scene times and beats for any film in the library |
 | [layered-sound](https://github.com/posts-design/mcp/tree/main/skills/layered-sound) | Music for your film, from a track you hold the rights to | The track’s instruments entering and leaving with the story, with accents, mixed on your machine | The landing and the logo timed to a launch film you like |
 | [remake](https://github.com/posts-design/mcp/tree/main/skills/remake) | A launch film like one you like, for your product | That film remade shot by shot in your brand, rendered on your machine | Any film in the library, not only your one free film |
