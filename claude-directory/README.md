@@ -120,8 +120,9 @@ Once connected, ask your agent to call `get_my_access` to confirm.
 
 | Tool | Title | What it does | Plan |
 |---|---|---|---|
-| `search_references` | Search references | Search the published library by what you’re making: a launch video, a hiring post, an OG image. Filters by format, category, style, colour and brand | Free |
+| `search_references` | Search references | Search the published library by what you’re making: a launch video, a hiring post, an OG image. Filters by format, category, style, colour and brand, with one numbered picture of the page’s covers | Free |
 | `get_reference` | Get reference | Open one post, OG image or X header: attribution, dates, classification and all its media links, plus a video’s stills at its shot changes | Free |
+| `get_trends` | Get library trends | What is rising in launch posts: each category, style, colour, format, shape and tone’s share of recent weeks against the weeks before, with the most-viewed posts to open | Free |
 | `search_saved_references` | Search saves | Search or list everything you’ve saved on posts.design | Free |
 | `get_saved_reference` | Get saved reference | Open one saved reference with all its assets | Free |
 | `get_saved_asset` | Get saved asset | Read one asset of a saved reference, with a preview image when one fits | Free |

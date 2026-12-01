@@ -15,7 +15,7 @@ Call `get_my_access` (free). If the posts.design tools are missing or ask for si
 (in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
 then stop: don't answer from memory. On the first call of the
 conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
-A search page costs one credit; this skill spends two or three.
+A search page costs one credit and an identical repeat is free; this skill spends one to three.
 
 You need the product, what is launching, and the facts the caption may state (names, numbers, dates, the link). If
 you're in their project, read its README or landing copy for the product's own words and facts. If something is missing,
@@ -47,8 +47,8 @@ Across the captions that fit, count and say:
 - **What's in them:** how many tag someone or use emoji or hashtags.
 
 With fewer than five captions that fit, say so first and describe them one by one rather than calling it a pattern.
-Links in captions are removed, so don't count them or suggest leaving the link out; a caption that stops mid-sentence
-was cut off, so leave it out of the length. View counts were captured on different days and accounts differ in size:
+Some captions show their link and some had it dropped (X's short links), so count links from `captionFacts.links`,
+not the text you see; a caption that stops mid-sentence was cut off, so leave it out of the length. View counts were captured on different days and accounts differ in size:
 don't rank captions by views or claim a pattern performs better.
 
 ## 4. Write

@@ -15,8 +15,8 @@ Call `get_my_access` (free). If the posts.design tools are missing or ask for si
 (in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
 then stop: don't answer from memory. On the first call of the
 conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
-A search page or read costs one credit and listing playbooks is free; this skill spends about four credits on Free and
-six on Pro.
+A search page or read costs one credit and listing playbooks is free; this skill spends up to about four credits on Free and
+six on Pro, fewer when the conversation already read the same films (an identical repeat is free).
 
 You need the product (what it is, who it's for), the target length, and what they can film: the product's UI, a person
 on camera, or neither. If something is missing, ask in one message; if they'd rather you go ahead, say in one line what
