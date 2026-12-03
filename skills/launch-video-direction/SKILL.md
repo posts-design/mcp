@@ -55,6 +55,9 @@ Write the hook, the caption and the script first, then the beats:
   feature, call to action). With a playbook, turn each beat's `share` into seconds of the target length. The first
   second earns the second second.
 - **Type, colour and background,** and **the end card:** the product name, the one line and where to go.
+- **Someone talking to camera:** for each beat, name the edit over it (words behind the head, a keyword the shot
+  dives through, a post wall, a counter) and the spoken word it lands on. For outside examples of these edits, see
+  HyperFrames' Hyper Effects (hyperframes.studio, a third-party editor by HeyGen, free to start).
 - **Borrowed moments:** for each idea taken from a reference, its time range and what changes ("0.0-1.6 s, the dashboard
   instead of the phone").
 
