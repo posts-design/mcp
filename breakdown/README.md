@@ -170,7 +170,7 @@ node layer.mjs film.mp4 track.mp3 work/ --land 8 --logo 24 --python .venv/bin/py
 
 When the film is in the [posts.design](https://posts.design) library, the [posts.design MCP](../README.md) gives
 your agent a head start. `get_video_scenes` lists its scenes with times, a shot list to check against
-`prep/shots.jpg`, and `get_video_breakdown` names its beats, which are acts in waiting; both come with Pro, and a free account opens one film in full.
+`prep/shots.jpg`, and `get_video_breakdown` names its beats, which are acts in waiting; both come with Pro, and a free account opens one video in full each month.
 `search_references` with `brand` and `format: "video"` lists the brand’s other videos for the end scene: put the
 `video.url` of those whose `video.role` is `analysis` into `end.posts`, leaving out the film itself.
 
