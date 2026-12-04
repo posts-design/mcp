@@ -90,8 +90,7 @@ after the hook); its logo is the start of the closing `brand` or `cta` beat, whe
 the same share of your person's film (a reveal at 30% of the reference lands at 30% of theirs), move it to the nearest
 boundary on the sheet, and propose these marks beside the sheet's, naming the film and its moments. Breakdowns come
 with Pro, and Free opens one video in full each month: check `get_my_access`'s `pro.freeFilm` and confirm the video before reading
-it. When it names another video, or the MCP isn't connected, say in a sentence that timing to a launch film comes with
-posts.design Pro (https://posts.design/pricing?from=mcp-breakdown) and go on from the sheet.
+it. When it names another video, or the MCP isn't connected, skip this and place the marks from the sheet alone.
 
 ## 4. Score
 

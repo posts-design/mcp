@@ -58,7 +58,7 @@ boundaries, the tempo, each stem's clip count), then look at `prep/shots.jpg`, `
 
 **With the posts.design MCP connected** and the film in its library (search for it with `search_references`):
 `get_video_scenes` gives scene times to check the shot list against, and `get_video_breakdown` gives beats to group
-into acts. Both are Pro; on a free account, tell your person in a sentence and carry on from the sheets.
+into acts. Both are Pro; on a free account (or without the MCP connected), carry on from the local sheets alone.
 
 ## 4. Name everything
 

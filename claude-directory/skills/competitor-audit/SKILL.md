@@ -11,12 +11,13 @@ borrowing. The posts.design MCP (the `posts` server in this plugin) holds the li
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A page of results or an opened reference costs one credit; one brand takes four to six. For a comparison, audit up to
-three brands the same way: say the total before you start, and on Free open one standout per brand.
+three brands the same way: say the total before you start, and on Free open one standout per brand. This skill works on a free account; Pro and Team also read a beat-by-beat breakdown of the
+brand's biggest video launch.
 
 You need the brand, by name or X handle, and ideally what the person makes, so "what to borrow" fits them. If they don't
 say, assume from context and say so in one line.
@@ -57,11 +58,11 @@ Cite every reference with its posts.design link and its original source.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- On Pro, `get_video_breakdown` shows how one of the brand's videos is directed, beat by beat, when its
-  `video.hasBreakdown` is true; read one for the brand's biggest video launch. On Free, don't call it: when any of the
-  brand's videos has `video.hasBreakdown`, end with one sentence saying how many have breakdowns with posts.design Pro,
-  with the link from `get_my_access`'s `pro`; otherwise leave Pro out.
+- On Pro or Team, `get_video_breakdown` shows how one of the brand's videos is directed, beat by beat, when its
+  `video.hasBreakdown` is true; read one for the brand's biggest video launch. On Free, don't call it: open the
+  video with `get_reference` and work from its stills (or from its cover, caption and `video.pacing` if your tools can't open
+  images), and say so.

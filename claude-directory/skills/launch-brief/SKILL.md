@@ -11,12 +11,13 @@ You turn your person's one-line idea into a full creative brief, grounded in rea
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A search page or a read costs one credit; this skill spends two to eight on Free (a still skips the motion step) and up
-to twelve on Pro.
+to twelve on Pro. On Free it reads motion from references' stills where your tools can open image links, and from covers, captions and pacing where they
+can't; Pro and Team also use frame-cited breakdowns and the full playbook.
 
 Don't ask questions first: make the creative calls and show them at the end. If you're in their project, read what the
 product is and take its real assets from it (logo, screenshots, UI, footage); its colours and fonts win over the decoded
@@ -39,7 +40,7 @@ fit; try `collection: "og-images"` or `"headers"` when their stills fit better (
 up to five that each do one job: overall look, palette, material or surface, composition, one detail; fewer is fine when
 only some fit. Never blend two aesthetics; if a second keeps winning, switch to it wholesale. Results past `total` are
 looser matches (`matched` says how), and all of them can be: say when the stills are only loose fits. If your tools can
-show images, download the `previewUrl`s into a scratch folder in one command and look at them together; if they can't,
+show images, download the `previewUrl`s into a temporary folder (ask first) in one command and look at them together; if they can't,
 say you haven't seen them. Keep each result's full `key.id`: a shortened one fails.
 
 ## 4. Ground the motion (skip it for a still post)
@@ -48,10 +49,11 @@ Find three launch videos whose moves are worth copying, even on a different subj
 exit or camera. Search for them in one call with `format: "video"`, `limit: 5`, the main move as `query` and the turn
 and the exit as `alsoQueries` (or `brand` and an empty `query` when a brand is named).
 
-On Pro, read `get_video_breakdown` for each whose `video.hasBreakdown` is true and take an exact time range from its
+On Pro or Team, read `get_video_breakdown` for each whose `video.hasBreakdown` is true and take an exact time range from its
 beats; `get_video_scenes` and `get_scene_frames` show a move up close; spend a credit there only for a move you will
-borrow. On Free, open each with `get_reference` and take the range from its stills (`video.frames`, by `timeSeconds`):
-download and look at the ones you cite, since a video's stills come without text, and say the move was read from stills.
+borrow. On Free, open each with `get_reference` and work from its stills: if your tools can show images, download and look at the ones you cite
+(`video.frames`, by `timeSeconds`), since a video's stills come without text, and say the move was read from stills; if they can't,
+work from covers, captions and `video.pacing`, say you haven't seen the stills, and give no time range.
 Either way, never claim to have watched a video, cite a time no still or beat shows, or describe a stretch nothing
 showed you.
 
@@ -84,13 +86,11 @@ x-header for a still.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
 - `list_playbooks` (free) lists formats for a launch film and a raise announcement; when one fits the idea, its
-  `useWhen` and runtime shape the beats, and on Pro `get_playbook` gives its full beat sheet.
-- On Free, when the brief has motion, end with one sentence: frame-cited breakdowns that give exact moves come with
-  posts.design Pro, with the link from `get_my_access`'s `pro`.
+  `useWhen` and runtime shape the beats, and on Pro or Team `get_playbook` gives its full beat sheet.
 - Adapted from Stewdio's [blank-page](https://github.com/StewdioAI/blank-page) skill, MIT License, Copyright (c) 2026
   Cekura, Inc.; the notice is in `LICENSE-blank-page.txt` beside this file.

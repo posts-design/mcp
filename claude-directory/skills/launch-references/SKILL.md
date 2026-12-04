@@ -11,11 +11,11 @@ posts.design MCP (the `posts` server in this plugin) holds the library; every re
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
-A search page or an opened reference costs one credit; this skill spends about six.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
+A search page or an opened reference costs one credit; this skill spends about six. This skill works in full on a free account.
 
 You need the product (what it is, who it's for) and what is launching. Take the format from what they say ("a launch
 video", "a carousel"). If something is missing, ask in one message; if they'd rather you go ahead, say in one line what
@@ -72,9 +72,7 @@ launch-video-direction skill next: it turns this into beats and timings.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- On Free, when the post is a video, end with one sentence: frame-cited video breakdowns and launch playbooks come with
-  posts.design Pro, with the link from `get_my_access`'s `pro`. Otherwise leave Pro out.

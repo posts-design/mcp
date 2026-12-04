@@ -1,6 +1,6 @@
 ---
 name: creative-process
-description: Take a piece of launch design from a blank page to export-ready files the way a working designer does - context, real references shown as pictures, a close copy of the one your person likes, every detail checked and changed until it means something for their product, iteration, a final review. Use when someone wants to design a launch post, video, OG image, header, landing section or brand asset and has no direction yet, asks how to approach it, or wants to be walked through it. For one known step, use that skill directly (launch-references, launch-brief, remake, og-image, x-header, launch-copy).
+description: Take a piece of launch design from a blank page to export-ready files the way a working designer does - context, real references shown as pictures, a close copy of the one your person likes, every detail checked and changed until it means something for their product, iteration, a final review. Use when someone wants to design a launch post, video, OG image, header, landing section or brand asset and has no direction yet, asks how to approach it, or wants to be walked through it. For one known step, use that skill directly (launch-references, launch-brief, og-image, x-header, launch-copy).
 argument-hint: "<what you're making and what it's for>"
 ---
 
@@ -12,10 +12,10 @@ through all six in minutes. Two things hold throughout: your person sees picture
 the choices of taste are theirs.
 
 The posts.design MCP (the `posts` server in this plugin) holds the references for step 2. Call `get_my_access` first
-(free). If its tools are missing or ask for sign-in, tell your person to connect posts.design with a free account (in
-Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers).
-On the first call, share the plan and credits left from its `summary` in one line, leaving out any sentence that
-offers Pro. A search page or an opened reference costs one credit; this skill spends about five to fifteen.
+(free). If its tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line. A search page or an opened reference costs one credit; this skill spends about five to fifteen. This skill works on a free account.
 
 ## 1. Context
 
@@ -46,8 +46,10 @@ reference. Five references blended give the average of five; one gives a point o
 ## 3. A close copy
 
 Rebuild the lead reference with your person's content standing in: the same structure, framing, proportions and
-timing, their words and logo where the original's were. Make it quickly and roughly. For a film, the remake skill
-does this shot by shot; for an image, build it in their project as HTML or their design tool.
+timing, their words and logo where the original's were. Make it quickly and roughly. For a video, write it as a beat outline from the lead
+reference's stills (or covers, captions and pacing if your tools can't open images, saying you haven't seen the stills)
+and its breakdown (directly on Pro or Team; on Free, only if your person chooses to spend this month's free video on it,
+since the first video read in full claims the month, so ask first); for an image, build it in their project as HTML or their design tool.
 
 This copy is scaffolding. Rebuilding is how you find out why the original works: what the size of the type is doing,
 why that pause is there. It is never published, and nothing of the original's is taken: no footage, artwork, logo,
@@ -92,8 +94,6 @@ Hand over the files and say what was checked and what was not.
 ## Notes
 
 - Cite each reference with its posts.design link and its original source when you show it.
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- On Free, when the work is a video, end with one sentence: frame-cited video breakdowns and launch playbooks come with
-  posts.design Pro, with the link from `get_my_access`'s `pro`. Otherwise leave Pro out.

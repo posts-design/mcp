@@ -16,10 +16,10 @@ Call `get_my_access` (free). If the posts.design tools are missing or ask for si
 (in Claude Code, run `/mcp`, choose posts.design and sign in; elsewhere, add https://posts.design/mcp to the agent's MCP
 servers), then stop. On the first call, share the plan and credits left from its `summary` in
 one line, leaving out any sentence that offers Pro. A remake reads the film scene by scene with
-`get_video_scenes` and `get_scene_frames`, which come with Pro. Free opens one film in full: when
-`get_my_access`'s `pro.freeFilm.open` is true, tell your person this remake uses their free film and confirm which film
-before the first scene read. When `pro.freeFilm` names another film, only that one can be remade on Free: say so in a
-sentence with the link from `pro`, and stop. A film of about 30 s spends about 15 to 25 credits.
+`get_video_scenes` and `get_scene_frames`, which come with Pro. Free opens one video in full each month: when
+`get_my_access`'s `pro.freeFilm.open` is true, tell your person this remake uses their free video this month and confirm which video
+before the first scene read. When `pro.freeFilm` names another video, only that one can be remade on Free: say so in a
+sentence, offer to plan a new video from references' stills with launch-video-direction instead, and stop the remake. A film of about 30 s spends about 15 to 25 credits.
 
 ## 2. The brief
 

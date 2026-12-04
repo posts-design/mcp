@@ -11,10 +11,10 @@ MCP (the `posts` server in this plugin) holds the library; every post carries it
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A search page costs one credit and an identical repeat is free; this skill spends one to three.
 
 You need the product, what is launching, and the facts the caption may state (names, numbers, dates, the link). If
@@ -67,7 +67,7 @@ also needs an image or a video, offer launch-references or launch-video-directio
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.

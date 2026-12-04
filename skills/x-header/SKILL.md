@@ -11,10 +11,10 @@ You design your person's X profile header from real brand headers that fit, then
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A search page costs one credit; this skill usually spends one or two.
 
 You need the account and what the header should say or show (the product, a launch, a line, or the brand alone). The
@@ -33,7 +33,7 @@ or `tone` when the person names a look. Results past `total` are looser matches 
 all of them are: judge those by how they look, and say when nothing close to the product's field exists.
 
 Pick three to five that fit, preferring different brands and treatments. A header's image is `image.url`: if your tools
-can show images, download them into a scratch folder outside the project in one command and look; if they can't, work
+can show images, download them into a temporary folder (ask first) in one command and look; if they can't, work
 from `description`, `styles` and `tone` and say you haven't seen them.
 
 ## 3. Direction and the frame
@@ -45,14 +45,14 @@ uses); with no line, the name alone. Don't invent taglines, numbers or sample te
 
 Make it 1500×500 (3:1), the size most brand headers on posts.design use. X crops up to 60 pixels from the top and bottom
 on some screens, and the profile photo covers part of the lower left at a size X doesn't document: keep text and the
-logo between 60 and 440 pixels down and clear of the left third. The free guide `https://posts.design/headers/size.md`
-has the full measurements and X's own rules; read it (no credit) when the person asks.
+logo between 60 and 440 pixels down and clear of the left third. Your person can read the full measurements
+and X's own rules at posts.design/headers/size.
 
 ## 4. Make it
 
 Make the header as SVG or HTML and render it to PNG with what the project or machine already has: the approach the
 project uses for its OG images, resvg, rsvg-convert, ImageMagick, sharp, or a headless browser's screenshot. With none
-of these, ask once to add `satori` and `@resvg/resvg-js` in a scratch folder outside the project: they draw text from
+of these, ask once to add `satori` and `@resvg/resvg-js` in a temporary folder: they draw text from
 the brand's font files, so the type matches without installing fonts. Take the font and logo files from the project;
 without them, ask before downloading them from the brand's own site, or say which face stands in. Until the person
 agrees to an install, give the SVG and say it is unrendered, with its sizes and positions unchecked: drawing it again
@@ -68,7 +68,7 @@ that account's `profileUrl`.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.

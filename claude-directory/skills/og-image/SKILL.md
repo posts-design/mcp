@@ -11,10 +11,10 @@ posts.design MCP (the `posts` server in this plugin) holds the library; every im
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A search page or an opened reference costs one credit; this skill spends one to three.
 
 Read the brand from the project before asking: colours (CSS variables, the Tailwind or theme config), fonts, logo files,
@@ -34,7 +34,7 @@ careers, security or solutions; if no result is in the product's field, search o
 result's `pageUrl` is the page it previews.
 
 Pick up to five that fit, preferring different brands and layouts, and say when none is in the product's field. If your
-tools can show images, download their `previewUrl`s into a scratch folder outside the project in one command and look at
+tools can show images, download their `previewUrl`s into a temporary folder (ask first) in one command and look at
 them; if they can't, work from the description, palette and classification and say you haven't seen them. Open one with
 `get_reference` only for its exact on-image text (`description.visibleText`).
 
@@ -48,9 +48,8 @@ Make it 1200×630 (1.91:1). The words are theirs: the page's own title or headin
 price, "simple", "free"). Keep any text meant to be read large enough at a third of that width (about 72 px or more at
 full size), and keep text and the logo clear of the lower-left corner, where X lays the site's domain over the image;
 many references put their logo there, so move it rather than copy it. With no real product screenshot, make it type-led
-and say where one would go. posts.design's free guide `https://posts.design/opengraph/size.md` has what each platform
-documents and what 1,000+ real OG images measure; read it (no credit) when the person asks about another size or
-platform.
+and say where one would go. Most platforms that preview a link read `og:image`, so one 1200×630 image serves them; for another size or platform, check
+that platform's own documentation, and your person can read posts.design/opengraph/size.
 
 ## 4. Build
 
@@ -86,7 +85,7 @@ profile banner, offer the x-header skill next.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.

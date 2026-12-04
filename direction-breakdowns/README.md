@@ -40,8 +40,8 @@ shortened:
 
 ## Cost
 
-On a free account, the first film you read opens in full: its breakdown, scenes, stills and clips. Other films come
-with [Pro](https://posts.design/pricing). A breakdown is one credit.
+On a free account, the first video you read each month opens in full: its breakdown, scenes, stills and clips. Other
+videos come with [Pro](https://posts.design/pricing). A breakdown is one credit.
 
 The tools are `get_video_breakdown`, `get_video_scenes`, `get_scene_frames` and `get_scene_clip`; the
 [README](../README.md#tools) lists them all.

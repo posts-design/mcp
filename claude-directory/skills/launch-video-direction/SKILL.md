@@ -11,12 +11,14 @@ server in this plugin) holds the library; every reference carries its source.
 
 ## 1. Start
 
-Call `get_my_access` (free). If the posts.design tools are missing or ask for sign-in, tell your person to connect posts.design and sign in with a free account
-(in Claude Code, run `/mcp` and choose posts.design; elsewhere, add https://posts.design/mcp to the agent's MCP servers),
-then stop: don't answer from memory. On the first call of the
-conversation, share the plan and credits left from its `summary` in one line, leaving out any sentence that offers Pro.
+Call `get_my_access` (free). If the posts.design tools are not connected or ask for sign-in, tell your person to connect posts.design and sign in with a free account
+(in Claude, in the plugin's connectors; in Claude Code, run `/mcp` and choose posts.design), then ask whether to connect first or carry on
+without posts.design references; if they carry on, say the work isn't grounded in the library. On the first call of the conversation, share
+the plan and credits left in one line.
 A search page or read costs one credit and listing playbooks is free; this skill spends up to about four credits on Free and
-six on Pro, fewer when the conversation already read the same films (an identical repeat is free).
+six on Pro, fewer when the conversation already read the same videos (an identical repeat is free). On Free it works from the
+playbook list and the references' covers, captions and pacing (and stills where your tools can open image links); Pro and Team
+also read the full playbook and frame-cited breakdowns.
 
 You need the product (what it is, who it's for), the target length, and what they can film: the product's UI, a person
 on camera, or neither. If something is missing, ask in one message; if they'd rather you go ahead, say in one line what
@@ -25,7 +27,7 @@ you assumed.
 ## 2. Pick a format
 
 Call `list_playbooks` (free) and pick the one whose `useWhen` fits the product, the length and what they can film. On
-Pro, read it with `get_playbook`: its beat sheet, hooks, script rules and checks shape the plan, and its `examples` are
+Pro or Team, read it with `get_playbook`: its beat sheet, hooks, script rules and checks shape the plan, and its `examples` are
 launches already chosen for that format. On Free, use the list's summary and runtime. When the person's length is under
 the playbook's range, keep its beat order, compress it, and say so in the plan.
 
@@ -37,15 +39,17 @@ If the person's brand is in the library, its own earlier launch videos come firs
 `total` are looser matches (`matched` says how); use them only when they truly fit. When the library has nothing close
 to part of the plan (say, a founder talking to camera), say so rather than borrowing from a weak match.
 
-On Pro, read `get_video_breakdown` for the two or three closest whose `video.hasBreakdown` is true, including a playbook
+On Pro or Team, read `get_video_breakdown` for the two or three closest whose `video.hasBreakdown` is true, including a playbook
 example when one fits: timed beats, hook, type, colour and the end card, each tied to a still. A breakdown carries the
 link and source, so it needs no `get_reference` first. To see one move up close, `get_video_scenes` lists the scenes and
-`get_scene_frames` shows one scene as stills; spend a credit there only for a move you will borrow. On Free, open none of
-these: Free opens only one film in full, and it's your person's to choose (the remake skill uses it).
+`get_scene_frames` shows one scene as stills; spend a credit there only for a move you will borrow. On Free, these
+tools open one video in full each month, and the first one read claims it: when a breakdown would help, ask your person
+whether to spend this month's free video on it, and which video, before you call one.
 
-On Free, open the two or three closest with `get_reference` and work from their stills, pacing and captions. References
+Otherwise on Free, open the two or three closest with `get_reference` and work from their stills, pacing and captions. References
 give images as links: if your tools can show images, download a few stills from the first seconds (`video.frames`, by
-`timeSeconds`) and look at them; if they can't, say you haven't seen them.
+`timeSeconds`) and look at them; if they can't, work from the covers, captions and `video.pacing`, say you haven't seen the stills, and give
+no time ranges.
 
 ## 4. The plan
 
@@ -56,8 +60,7 @@ Write the hook, the caption and the script first, then the beats:
   second earns the second second.
 - **Type, colour and background,** and **the end card:** the product name, the one line and where to go.
 - **Someone talking to camera:** for each beat, name the edit over it (words behind the head, a keyword the shot
-  dives through, a post wall, a counter) and the spoken word it lands on. For outside examples of these edits, see
-  HyperFrames' Hyper Effects (hyperframes.studio, a third-party editor by HeyGen, free to start).
+  dives through, a post wall, a counter) and the spoken word it lands on.
 - **Borrowed moments:** for each idea taken from a reference, its time range and what changes ("0.0-1.6 s, the dashboard
   instead of the phone").
 
@@ -72,11 +75,9 @@ Cite every reference with its posts.design link and its original source.
 
 ## Notes
 
-- A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
+- When a tool refuses a request (a credit limit, a rate limit, a plan limit, sign-in), explain the reason plainly to your person.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
 - Breakdowns describe sampled stills and name the stretches they never saw: never claim to have watched a video, and
   don't describe an unseen stretch.
-- On Free, end with one sentence: frame-cited breakdowns and the full playbooks come with posts.design Pro, with the
-  link from `get_my_access`'s `pro`.

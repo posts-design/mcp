@@ -17,7 +17,7 @@ with your words, product, logo, colours and fonts. The film renders on your mach
 ## Start
 
 You need [Claude Code](https://claude.com/product/claude-code) and a [posts.design](https://posts.design/signup) account:
-[Pro](https://posts.design/pricing), or your one free film (a free account opens one film in full).
+[Pro](https://posts.design/pricing), or your free video (a free account opens one video in full each month).
 
 ```text
 /plugin marketplace add posts-design/mcp

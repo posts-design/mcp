@@ -1,11 +1,12 @@
 # posts.design MCP
 
-<!-- This README is also published as claude-directory/README.md: link and embed files outside that folder (remake,
-the sound breakdown, direction breakdowns) by their full github.com or raw.githubusercontent.com address. -->
-
 Connect your agent to [posts.design](https://posts.design) and get back directions, examples and
 breakdowns to nail your next post’s design. posts.design is a hand-picked gallery of real social
 posts from top brands and their designers: launches, carousels, OG images and X headers.
+
+Every skill works on a free account (100 credits a month, plus one video opened in full each month); on Free, the remake
+skill remakes that one video. Pro, the paid plan, adds breakdowns, scene tools and remakes for any video, plus full launch
+playbooks. A tool that needs a plan says so when you reach it.
 
 <p>
   <img src="https://raw.githubusercontent.com/posts-design/mcp/main/skills/remake/examples/sunray.gif" width="49%" alt="A 16:9 remake for posts.design: a chat with an agent that answers with three dark launch films">
@@ -20,7 +21,7 @@ Two launch films from the gallery, remade for posts.design with the [remake](htt
 - **Sign-in:** OAuth with your posts.design account, or a personal key from
   [Settings → MCP](https://posts.design/settings?section=mcp)
 - **Cost:** 100 credits a month on a free account, 1,000 with [Pro](https://posts.design/pricing). Video breakdowns and
-  remakes come with Pro; a free account opens one film in full
+  remakes come with Pro; a free account opens one video in full each month
 
 ## What you can ask for
 
@@ -144,7 +145,7 @@ Once connected, ask your agent to call `get_my_access` to confirm.
 | `get_scene_clip` | Scene clip | A short silent MP4 of one scene, as a link that expires in an hour | Pro |
 | `get_playbook` | Get launch playbook | One launch format in full: a beat sheet with timings, checks and real launches to study | Pro |
 
-On a free account, one film opens in full with the four video tools, the first one you read; other films and `get_playbook` reply with what is ready (a film’s beats and scenes, a playbook’s beats, hooks and checks, as counts) and a link to Pro instead of answering, and use no credits.
+On a free account, one video a month opens in full with the four video tools, the first one you read that month; other videos and `get_playbook` reply that they need Pro with a link, and use no credits.
 
 **Credits:** one credit is one request: a search, a page of results, a post, a breakdown or a saved
 item. Repeating a request, a failed request and `get_my_access` are free, and downloading media or
@@ -172,16 +173,16 @@ don’t need the starter prompts above: the first three skills are fuller versio
 | Skill | Ask for | You get | With [Pro](https://posts.design/pricing) |
 |---|---|---|---|
 | [launch-references](skills/launch-references/SKILL.md) | Examples for your launch post | The closest launch posts and a direction for yours | 10× the credits, for wider searches |
-| [competitor-audit](skills/competitor-audit/SKILL.md) | How a brand launches | Its recurring patterns, what changed, what to borrow | How each of the brand’s videos is directed, beat by beat |
+| [competitor-audit](skills/competitor-audit/SKILL.md) | How a brand launches | Its recurring patterns, what changed, what to borrow | The brand’s biggest video launch, directed beat by beat |
 | [launch-video-direction](skills/launch-video-direction/SKILL.md) | A plan for your launch video | Beats with timings, type, colour and the end card, from real launch videos | A full launch playbook, and the closest films broken down beat by beat |
 | [launch-brief](skills/launch-brief/SKILL.md) | A brief from a one-line idea | One committed look, moves worth copying and numbered beats, each from a real launch | Exact moments from film breakdowns, scenes up close and a full playbook |
 | [launch-copy](skills/launch-copy/SKILL.md) | The caption for your launch post | Three drafts shaped like real launch captions, or edits to yours | 10× the credits, for wider searches |
 | [og-image](skills/og-image/SKILL.md) | A link preview image for a page | A direction from real OG images, built in your project | 10× the credits, for wider searches |
 | [x-header](skills/x-header/SKILL.md) | An X profile header | A direction from real brand headers, made at 1500×500 | 10× the credits, for wider searches |
-| [creative-process](skills/creative-process/SKILL.md) | To be walked through a launch design from a blank page | Real references shown as pictures, a close copy of the one you like, every detail made yours, then the files to post | Frame-cited breakdowns of the video references you pick |
+| [creative-process](skills/creative-process/SKILL.md) | To be walked through a launch design from a blank page | Real references shown as pictures, a close copy of the one you like, every detail made yours, then the files to post | Breakdowns for any video, not only your one free video a month |
 | [sound-breakdown](https://github.com/posts-design/mcp/blob/main/skills/sound-breakdown/SKILL.md) | A sound breakdown of a film you give it | The film over an editor’s timeline of itself, rendered on your machine | Scene times and beats for any film in the library |
 | [layered-sound](https://github.com/posts-design/mcp/tree/main/skills/layered-sound) | Music for your film, from a track you hold the rights to | The track’s instruments entering and leaving with the story, with accents, mixed on your machine | The landing and the logo timed to a launch film you like |
-| [remake](https://github.com/posts-design/mcp/tree/main/skills/remake) | A launch film like one you like, for your product | That film remade shot by shot in your brand, rendered on your machine | Any film in the library, not only your one free film |
+| [remake](https://github.com/posts-design/mcp/tree/main/skills/remake) | A launch film like one you like, for your product | That film remade shot by shot in your brand, rendered on your machine | Any video in the library, not only your one free video a month |
 | [rebuild](https://github.com/posts-design/mcp/tree/main/skills/rebuild) | Your own video as code | The same video rebuilt frame by frame in HTML, ready to edit its words, colours, size or language and render again | Nothing extra: it works on your own video |
 
 For the best OG images and headers, run those skills in your project, or give your agent the brand’s font files, its
@@ -194,10 +195,9 @@ logo as SVG and a real screenshot of the product.
   team, it can also make a team collection’s public, read-only link or turn that link off, which changes who can
   see that collection. It can’t post, pay, or delete a collection, your account or anything else. Sign-in asks for
   exactly that (`references:read`, `saved:read`, `saved:write`).
-- These changes are free, and each one is logged on your account.
-- Results promote posts.design’s own paid plan: on a free account, a Pro tool, the monthly credit limit and
-  `get_my_access` reply with a line about Pro and a link to its pricing page, and agents may say when Pro would
-  help, as the skills’ With Pro column does. There are no ads or affiliate links.
+- These changes are free. posts.design keeps a 90-day record of each one (the tool, target and time). On Free, it also records which video you opened in full each month, until you delete your account.
+- A tool that needs a plan says so when you reach it; the monthly credit limit and `get_my_access` report your plan and
+  credits left. The With Pro column above lists what Pro adds. There are no ads or affiliate links.
 - Results credit each post’s brand and author.
 
 ## Sound breakdown kit
