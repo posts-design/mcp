@@ -62,6 +62,8 @@ Cite every reference with its posts.design link and its original source.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
+- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
+  (`type: "missing"`) naming only what is missing, never your person's brief.
 - On Pro or Team, `get_video_breakdown` shows how one of the brand's videos is directed, beat by beat, when its
   `video.hasBreakdown` is true; read one for the brand's biggest video launch. On Free, don't call it: open the
   video with `get_reference` and work from its stills (or from its cover, caption and `video.pacing` if your tools can't open

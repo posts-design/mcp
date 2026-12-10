@@ -72,3 +72,5 @@ that account's `profileUrl`.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
+- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
+  (`type: "missing"`) naming only what is missing, never your person's brief.

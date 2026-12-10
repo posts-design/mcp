@@ -1,4 +1,4 @@
-# Remake
+# Remake video
 
 <p>
   <img src="examples/sunray.gif" width="49%" alt="A 16:9 remake for posts.design: a chat with an agent that answers with three dark launch films">
@@ -10,9 +10,9 @@
 
 Three remakes we made for posts.design.
 
-Find a launch video you like in the [posts.design](https://posts.design) gallery and remake it for your own product
-and use case. Your agent in Claude Code remakes the video shot by shot, with the same layout, moves and timing, and
-with your words, product, logo, colours and fonts. The film renders on your machine.
+Find a launch video you like in the [posts.design](https://posts.design) gallery and remake it for your product. Your
+agent in Claude Code remakes it shot by shot: the same layout, moves and timing, measured from its frames, with your
+words, product, logo, colours and fonts. The video renders on your machine.
 
 ## Start
 
@@ -36,16 +36,19 @@ No video in mind? Ask for launch videos that fit your product, and pick one.
 
 1. Your agent reads the video’s scenes and stills from posts.design and writes a beat list: what is on screen in each
    moment, and what it becomes for your product.
-2. It builds the film in HTML with [HyperFrames](https://github.com/heygen-com/hyperframes) in your brand, using only
+2. It measures each scene’s main frame and writes a look card: the ground’s colours, where the text sits, how large
+   the type is, how rare the accent is.
+3. It builds the video in HTML with [HyperFrames](https://github.com/heygen-com/hyperframes) in your brand, using only
    the facts you give it. It never uses the original’s logo, copy or footage.
-3. It renders the film, compares it with the original frame by frame, and fixes what’s off.
-4. You get the film, its length beside the original’s, and what it changed and why.
+4. It renders the video and puts each scene’s frame beside the original’s on one sheet, then fixes what’s off, starting
+   with where the text sits and how large the type is.
+5. You get the video, its length beside the original’s, the look card and sheets, and what it changed and why.
 
-The film is silent; add music cut to its scene changes. A 30-second film uses about 15 to 25 posts.design credits.
+The video is silent; add music cut to its scene changes. A 30-second video uses about 15 to 25 posts.design credits.
 
 ## Needs on your machine
 
-Node.js 22 or later and FFmpeg. HyperFrames downloads a headless Chrome on its first render; your agent tells you
-what it will install and asks first.
+Node.js 22 or later and FFmpeg. HyperFrames downloads a headless Chrome on its first render, and the measuring script
+uses Playwright with Chromium (or the Chrome you have). Your agent tells you what it will install and asks first.
 
 The skill itself is [SKILL.md](SKILL.md).
