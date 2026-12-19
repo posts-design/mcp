@@ -13,8 +13,8 @@ export function excerptSpec(raw, { from, pull, to, note }) {
   const span = ([a, b, ...rest]) => (b <= from || a >= to ? null : [r3(Math.max(a, from) - from), r3(Math.min(b, to) - from), ...rest]);
   const keep = (items) => items.map(span).filter(Boolean);
   // an act runs until the next one starts
-  const acts = raw.acts.map((a, i) => span([a.start, raw.acts[i + 1]?.start ?? Infinity, a.title])).filter(Boolean)
-    .map(([start, , title]) => ({ start, title }));
+  const acts = raw.acts.map((a, i) => span([a.start, raw.acts[i + 1]?.start ?? Infinity, a])).filter(Boolean)
+    .map(([start, , a]) => ({ ...a, start }));
   const out = {
     ...raw,
     _note: [note, raw._note].filter(Boolean).join(" "),

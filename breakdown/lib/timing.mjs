@@ -35,8 +35,9 @@ export function createView({ duration, pull, tl }) {
   const fit = (tl.x1 - tl.x0) / duration, pxs = SCROLL.pxPerSecond;
   return (t) => {
     const z = easeInOut(T(t, pull.a, pull.b)), tt = Math.min(t, duration);
-    const X = (tc) => mix(tl.playhead + (tc - tt) * pxs, tl.x0 + tc * fit, z);
-    return { z, tt, X, pxs: mix(pxs, fit, z), head: mix(tl.playhead, tl.x0 + tt * fit, z) };
+    const head = tl.compact ? Math.min(tl.x0 + tt * pxs, Math.max(tl.playhead, tl.x1 - (duration - tt) * pxs)) : tl.playhead;
+    const X = (tc) => mix(head + (tc - tt) * pxs, tl.x0 + tc * fit, z);
+    return { z, tt, X, pxs: mix(pxs, fit, z), head: X(tt) };
   };
 }
 

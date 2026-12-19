@@ -33,20 +33,30 @@ the playbook's range, keep its beat order, compress it, and say so in the plan.
 
 ## 3. Find references
 
-If the person's brand is in the library, its own earlier launch videos come first: search with `brand` set to it,
-`format: "video"` and an empty `query` (nothing back means it isn't in the library, and costs nothing). Then call
-`search_references` with `format: "video"`, `limit: 5` and up to two more phrasings in `alsoQueries`. Results past
-`total` are looser matches (`matched` says how); use them only when they truly fit. When the library has nothing close
-to part of the plan (say, a founder talking to camera), say so rather than borrowing from a weak match.
+Use `search_references` with `format: "video"`, `limit: 5` and the topic in `query`. Set `brand` for a named brand.
+An empty `query` works for a broad survey. For a specific kind of post set `category` to `custom-feature` for new
+features, `feature-update` for updates or `announcement` for product launches. Treat a video as the brand's own
+only when `brand.name` matches and `postedBy.officialForBrand` is true. Keep other accounts (false) and unknown
+authorship (missing) separate.
 
-On Pro or Team, read `get_video_breakdown` for the two or three closest whose `video.hasBreakdown` is true, including a playbook
+Use up to two other phrasings in `alsoQueries`. For a wider search, omit `brand` only if other brands are
+welcome. Keep the topic, video format and requested kind throughout. Check every match, including playbook
+examples, against the request. Say when no close example fits part of the plan.
+
+For one kind of moment across many launch videos at once (an opening, a reveal, an end card, a call to action), call
+`search_moments` with `kind` (`hook`, `close`, `reveal`, `cta`) or `technique` (`full-frame-type`, `logo-resolve`,
+`end-card-url`). One credit per search (free if empty). Each moment returns its time range and a `url` that opens the
+post at its start; with `clip.sceneClip`, `get_scene_clip` (one credit) returns a short silent clip of that scene.
+Read the strongest with `get_video_breakdown` before borrowing from it (on Free, ask first as below).
+
+On Pro or Team, read `get_video_breakdown` for up to three matches whose `video.hasBreakdown` is true, including a playbook
 example when one fits: timed beats, hook, type, colour and the end card, each tied to a still. A breakdown carries the
 link and source, so it needs no `get_reference` first. To see one move up close, `get_video_scenes` lists the scenes and
 `get_scene_frames` shows one scene as stills; spend a credit there only for a move you will borrow. On Free, these
 tools open one video in full each month, and the first one read claims it: when a breakdown would help, ask your person
 whether to spend this month's free video on it, and which video, before you call one.
 
-Otherwise on Free, open the two or three closest with `get_reference` and work from their stills, pacing and captions. References
+Otherwise on Free, open up to three matches with `get_reference` and work from their stills, pacing and captions. References
 give images as links: if your tools can show images, download a few stills from the first seconds (`video.frames`, by
 `timeSeconds`) and look at them; if they can't, work from the covers, captions and `video.pacing`, say you haven't seen the stills, and give
 no time ranges.

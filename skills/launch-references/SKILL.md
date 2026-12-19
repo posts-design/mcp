@@ -23,26 +23,23 @@ you assumed.
 
 ## 2. Search
 
-Call `search_references` once with `limit: 5`, the person's words as `query`, and up to two more phrasings in
-`alsoQueries` (one credit for all three): the feature, and the product's category ("invoicing"). Add a filter only when
-it is clearly implied:
-- `format` (video, gif, carousel). When they name two formats, leave `format` out and put one format's word in each
-  phrasing ("…launch video", "…carousel"), then tell results apart by `classification.format` and `video`.
-- `category` (a category's name on posts.design, such as announcement, feature-update or funding; an unknown name is
-  refused), `tone`, `shape` or `style`.
+Call `search_references` with `limit: 5`, the topic in `query` and up to two more phrasings of that topic in
+`alsoQueries` (one credit for all three). Keep the person's constraints in every search.
+- Set `brand` for posts by a named brand. An empty `query` is fine when the filters cover the request.
+- Use `format` for video, gif or carousel. For two formats put one in each phrasing and check the returned `format`.
+- Use `category` for new features (`custom-feature`), updates (`feature-update`), product launches (`announcement`)
+  or funding (`funding`). Add `tone`, `shape` or `style` where requested.
 - `collection: "og-images"` for a link preview, `collection: "headers"` for a profile banner, `sort: "recent"` for
   what's current.
 
-If the person's own brand is in the library, its earlier launches are the first references to read: search with `brand`
-set to it, `limit: 10` and an empty `query` (newest first; nothing back means it isn't in the library, and costs
-nothing, so try the likely names); a product can post under its own name (v0 at Vercel, Claude for Claude Code), so
-search that brand too. If nothing fits, rephrase once more broadly. When a format has no good examples, say so rather
-than stretching a weak match: results past `total` are looser matches (`matched` says how), and with `total` 0 all of
-them are, so use them only when they truly fit.
+Prioritize the person's own earlier posts. Attribute a post to a brand only when `brand.name` matches and
+`postedBy.officialForBrand` is true. Keep other accounts (false) and unknown authorship (missing) separate.
+If an inferred category finds nothing, retry once without it, keeping the brand, topic and other filters.
+Check every result against the request, especially looser matches marked in `matched`. Say when none fit.
 
 ## 3. Pick and look
 
-Pick three to five results that fit the product and the format, preferring different brands and treatments. Search
+Pick up to five results that fit the product and format, varying treatments and, when welcome, brands. Search
 results already carry the caption, `captionFacts`, palette, classification and often a description; open one or two of
 the strongest with `get_reference` (one credit each) when you need their stills or on-image text
 (`description.visibleText`, when there is one). A missing description alone isn't a reason to open one: look at its

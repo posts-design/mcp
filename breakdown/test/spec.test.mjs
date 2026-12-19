@@ -25,6 +25,23 @@ test("defaults: bars ruler, 4:5, no gain, black-keyed mark, no transitions, no e
   assert.deepEqual([s.ruler, s.aspect, s.gainDb, s.markKey, s.transitions, s.end, s.avatar, s.hold], ["bars", "4:5", 0, "black", [], null, null, HOLD]);
 });
 
+test("parts use chronological acts with a role and compact parts can carry a second audio track", () => {
+  const raw = example();
+  const acts = [{ start: 0, title: "First", role: "Hook", action: "Show the result" }, { start: 2, title: "Second", role: "Demo" }];
+  const film = { ...raw, parts: true, lanes: raw.lanes.slice(0, 1), acts };
+  assert.deepEqual(parseSpec(film).acts, [acts[0], { ...acts[1], action: "Second" }]);
+  assert.equal(parseSpec({ ...film, parts: "compact" }).parts, "compact");
+  const pair = { ...film, parts: "compact", lanes: raw.lanes.slice(0, 2) };
+  assert.deepEqual(parseSpec(pair).lanes.map(l => l.stem), pair.lanes.map(l => l.stem));
+  assert.throws(() => parseSpec({ ...pair, lanes: raw.lanes.slice(0, 3) }), /two audio tracks/);
+  assert.throws(() => parseSpec({ ...film, parts: "other" }), /parts/);
+  assert.throws(() => parseSpec({ ...film, lanes: raw.lanes }), /one audio track/);
+  assert.throws(() => parseSpec({ ...film, acts: [acts[1]] }), /start at zero/);
+  assert.throws(() => parseSpec({ ...film, acts: [acts[0], acts[0]] }), /different times/);
+  assert.throws(() => parseSpec({ ...film, acts: [{ ...acts[0], role: "" }] }), /role/);
+  assert.throws(() => parseSpec({ ...film, acts: [{ ...acts[0], action: 1 }] }), /action/);
+});
+
 test("a clip may draw another stem than its lane's", () => {
   const raw = example();
   raw.lanes[2].clips[0] = [6.18, 6.9, "Coin rush", "other"];

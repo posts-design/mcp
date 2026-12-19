@@ -24,22 +24,24 @@ say, assume from context and say so in one line.
 
 ## 2. List the brand's launches
 
-Call `search_references` with `brand` set to the brand, an empty `query` and `limit: 25`: results come newest first, 25
-to a page. Follow `nextCursor` once if there are more. A full page is large: if your tools save it to a file, count
-across it with a short script rather than by reading. When the person cares about the whole presence, list the brand's
-headers (`collection: "headers"`) and OG images (`collection: "og-images"`) the same way.
+Call `search_references` with `brand`, `limit: 25` and any topic in `query` (empty for a broad audit).
+Keep the requested `format` and use the tool's `category` for the kind of post. “How does Linear launch features?”
+uses `brand: "Linear"`, `category: "custom-feature"` and `query: ""`. Updates use `feature-update`, product launches
+use `announcement`. If an inferred category finds nothing, retry once without that filter, keeping the brand,
+topic and format. Check each result against the request and say when none fit.
 
-If the brand has nothing, search for it by name as a `query`: the library may file it under a parent brand, or have
-posts that mention it. Say what you found instead.
+Use the second call for either that retry or the next page via `nextCursor`, if present.
+For a whole presence audit, include the brand's headers (`collection: "headers"`)
+and OG images (`collection: "og-images"`).
 
 ## 3. Read the list, then open a few
 
-The list already carries each post's caption, `captionFacts`, palette, classification and often a description. Count
-patterns across the whole list from those fields, and say how many were classified when some are empty ("dark in 19 of
-23"). Use `sourcePublishedAt` for dates. The brand's own accounts include its regional and other-platform ones; posts by
-its founders or staff are part of its presence, but count them separately (by `creator.handle`).
+For the brand's own posts, count only matches where `brand.name` identifies that brand and
+`postedBy.officialForBrand` is true. Keep other accounts (false) and unknown authorship (missing) separate.
+Use the caption, `captionFacts`, palette, classification and description. Give the sample size for each pattern
+("dark in 19 of 23 classified posts") and use `sourcePublishedAt` for dates.
 
-Open two or three standouts with `get_reference` (one credit each): the newest, a distinctive one and an older one, so
+Open up to three matching standouts with `get_reference` (one credit each): the newest, a distinctive one and an older one, so
 the report can say what changed. An open is worth it for on-image text (`description.visibleText`, when there is any), a
 video's stills (`video.frames`), or a missing description. View counts were captured on different days: use them to find
 the brand's big launches, never to rank posts in the report.
@@ -65,6 +67,6 @@ Cite every reference with its posts.design link and its original source.
 - If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
   (`type: "missing"`) naming only what is missing, never your person's brief.
 - On Pro or Team, `get_video_breakdown` shows how one of the brand's videos is directed, beat by beat, when its
-  `video.hasBreakdown` is true; read one for the brand's biggest video launch. On Free, don't call it: open the
+  `video.hasBreakdown` is true. Read one for the brand's biggest matching video, if any. On Free, don't call it: open the
   video with `get_reference` and work from its stills (or from its cover, caption and `video.pacing` if your tools can't open
   images), and say so.

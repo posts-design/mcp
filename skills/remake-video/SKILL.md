@@ -147,8 +147,8 @@ the files you name: no telemetry, no network. Without a browser, read sizes with
 
 Give your person the film's path and length beside the reference's, the look card and comparison sheets, the beats
 you changed from the reference and why (meaning, readability, length), anything you assumed about the product for
-them to confirm, which fonts are substitutes and which values you read by eye. The film is silent: suggest music cut
-to its scene changes. Name the reference with its posts.design link and its original source. Ask them to
+them to confirm, which fonts are substitutes and which values you read by eye. The film is silent. If your person has a track they made or hold the rights to, offer to
+score the film with the layered-sound skill; if not, suggest music cut to its scene changes. Name the reference with its posts.design link and its original source. Ask them to
 watch it once in real time before posting.
 
 ## Notes

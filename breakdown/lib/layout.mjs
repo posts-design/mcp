@@ -63,13 +63,34 @@ export const STICK = 48;
  * The timeline for `laneCount` audio tracks. Track headers sit in a left column (x 40…196) and tracks run from x0 to
  * x1. The audio tracks share the height down to y 1202: four tracks are 88 px tall, five 70, six 56.
  */
-export function timelineLayout(laneCount) {
+export function timelineLayout(laneCount, parts = false) {
   if (!(laneCount >= 1)) throw new Error("a breakdown needs at least one audio track");
   const tl = { head: 40, x0: 210, x1: 1040, ruler: 626, video: 672, videoH: 120, audio0: 808, audioBottom: 1202, gap: laneCount > 4 ? 11 : 14 };
+  tl.pictureY = WINDOW.y;
+  tl.compact = parts === "compact";
+  if (tl.compact) {
+    tl.x0 = WINDOW.x;
+    tl.x1 = WINDOW.x + WINDOW.w;
+    tl.videoH = 168;
+    tl.partsH = 51;
+    const soundH = laneCount === 2 ? 2 * 112 + tl.gap : 124, gapAbove = 34, rulerH = 48;
+    const height = WINDOW.h + gapAbove + rulerH + tl.videoH + tl.gap + soundH;
+    tl.pictureY = Math.round((FRAME.height - height) / 2);
+    tl.ruler = tl.pictureY + WINDOW.h + gapAbove;
+    tl.video = tl.ruler + rulerH;
+    tl.partsY = tl.video + 9;
+    tl.audio0 = tl.video + tl.videoH + tl.gap;
+    tl.audioBottom = tl.audio0 + soundH;
+  } else if (parts) {
+    tl.videoH = 190;
+    tl.partsY = tl.video + tl.videoH + tl.gap;
+    tl.partsH = 132;
+    tl.audio0 = tl.partsY + tl.partsH + tl.gap;
+  }
   tl.laneH = Math.floor((tl.audioBottom - tl.audio0 - tl.gap * (laneCount - 1)) / laneCount);
   tl.laneY = (i) => tl.audio0 + i * (tl.laneH + tl.gap);
   tl.bottom = tl.laneY(laneCount - 1) + tl.laneH;
-  tl.playhead = tl.x0 + Math.round((tl.x1 - tl.x0) * SCROLL.playhead);
+  tl.playhead = tl.x0 + Math.round((tl.x1 - tl.x0) * (tl.compact ? 0.5 : SCROLL.playhead));
   tl.thumbW = Math.round(tl.videoH * WINDOW.w / WINDOW.h);   // a filmstrip thumbnail, the window's shape at V1's height
   return tl;
 }

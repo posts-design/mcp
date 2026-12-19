@@ -1,6 +1,6 @@
 ---
 name: x-header
-description: Design an X (Twitter) profile header from real brand headers on posts.design and make it at 1500×500 with the person's own brand. Use when someone wants an X header, Twitter banner, profile banner or cover image for a brand, product or founder account.
+description: Design an X (Twitter) profile header from real brand headers on posts.design and make it at 3000×1200 (5:2) with the person's own brand. Use when someone wants an X header, Twitter banner, profile banner or cover image for a brand, product or founder account.
 argument-hint: "<the account, e.g. @yourbrand>"
 ---
 
@@ -43,10 +43,11 @@ left empty) and pick one direction, naming the reference each idea comes from. U
 never a reference's. Put only their own words on it (a name, a product, a line they gave you or their site already
 uses); with no line, the name alone. Don't invent taglines, numbers or sample text.
 
-Make it 1500×500 (3:1), the size most brand headers on posts.design use. X crops up to 60 pixels from the top and bottom
-on some screens, and the profile photo covers part of the lower left at a size X doesn't document: keep text and the
-logo between 60 and 440 pixels down and clear of the left third. Your person can read the full measurements
-and X's own rules at posts.design/headers/size.
+Make it 3000×1200 (5:2), the shape X shows headers at on the web, iPhone and Android; 1500×600 is the smallest that
+stays sharp. Keep text and the logo inside x 480–1740 and y 380–830 (on 3000×1200), clear of the status bar at the
+top, the profile photo at the bottom left and the buttons at the top right. Most headers on posts.design are 3:1, so
+borrow their direction, not their layout: their sides fall outside a 5:2 cover. Your person can read the full
+measurements and a template at posts.design/headers/size.
 
 ## 4. Make it
 

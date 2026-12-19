@@ -40,6 +40,18 @@ test("the view: the playing moment sits under the playhead, then the whole film 
   assert.ok(view(24.75).z > 0 && view(24.75).z < 1);
 });
 
+test("compact playback keeps the film under the playhead through both ends and the pull-back", () => {
+  const tl = timelineLayout(1, "compact"), duration = 45;
+  const view = createView({ duration, pull: { a: 43, b: 44.5 }, tl });
+  for (const t of [0, 0.02, 3, 10, 31, 42, 43.5, 44.5, 45]) {
+    const v = view(t);
+    close(v.X(t), v.head);
+    assert.ok(v.X(0) <= tl.x0 + 1e-8 && v.X(duration) >= tl.x1 - 1e-8);
+  }
+  close(view(0).head, tl.x0);
+  close(view(45).head, tl.x1);
+});
+
 test("a clip lights over 60 ms before it starts and releases over 300 ms after it ends", () => {
   const c = { start: 2, end: 3 };
   assert.equal(lit(c, 1.9), 0);

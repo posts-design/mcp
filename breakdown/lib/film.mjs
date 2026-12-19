@@ -26,12 +26,12 @@ export async function createBreakdown(spec, { base, cacheDir, decode = true, log
   // beside a narrower one
   const pic = lit ? pictureRect(info.width, info.height) : { x: 0, y: 0, w: WINDOW.w, h: WINDOW.h };
   const mask = Buffer.from(`<svg width="${WINDOW.w}" height="${WINDOW.h}"><rect x="${pic.x}" y="${pic.y}" width="${pic.w}" height="${pic.h}" rx="${WINDOW.r}" fill="#fff"/></svg>`);
-  const rect = { x: WINDOW.x + pic.x, y: WINDOW.y + pic.y, w: pic.w, h: pic.h };
+  const tl = timelineLayout(spec.lanes.length, spec.parts), thumbs = new Map();
+  const rect = { x: WINDOW.x + pic.x, y: tl.pictureY + pic.y, w: pic.w, h: pic.h };
   const light = lit ? await createLight({ frames: frameFile, pic, rect, fps: info.fps, width: W, strength: spec.style.light, decode }) : null;
   // raw pixels go straight into the frame's composite, with no PNG encode and decode in between
   const videoAt = (t) => sharp(frameFile(t)).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).raw().toBuffer();
   // the filmstrip's thumbnails, made as the timeline needs them
-  const tl = timelineLayout(spec.lanes.length), thumbs = new Map();
   const thumbAt = async (tc) => {
     const f = frameFile(clamp(0, duration - 0.001, tc));
     if (!thumbs.has(f)) thumbs.set(f, `data:image/jpeg;base64,${(await sharp(f).resize(tl.thumbW, tl.videoH).jpeg({ quality: 86 }).toBuffer()).toString("base64")}`);
@@ -45,18 +45,18 @@ export async function createBreakdown(spec, { base, cacheDir, decode = true, log
   const { pull, streakAt } = schedule(spec, duration);
   const view = createView({ duration, pull, tl });
   const timeline = await createTimeline({ spec, tl, view, duration, pull, thumbAt, envelopes, colors });
-  const mark = spec.avatar ? await brandMark(path.resolve(base, spec.avatar), spec.markKey) : null;
+  const mark = spec.avatar && !tl.compact ? await brandMark(path.resolve(base, spec.avatar), spec.markKey) : null;
 
   async function breakdownAt(t) {
     // the window's outline, or with the light a faint hairline on the picture's own edge
     const edge = lit ? `<rect x="${rect.x + 0.5}" y="${rect.y + 0.5}" width="${rect.w - 1}" height="${rect.h - 1}" rx="${WINDOW.r - 0.5}" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>`
-      : `<rect x="${WINDOW.x - 0.75}" y="${WINDOW.y - 0.75}" width="${WINDOW.w + 1.5}" height="${WINDOW.h + 1.5}" `
+      : `<rect x="${WINDOW.x - 0.75}" y="${tl.pictureY - 0.75}" width="${WINDOW.w + 1.5}" height="${WINDOW.h + 1.5}" `
       + `rx="${WINDOW.r + 0.75}" fill="none" stroke="${colors.line}" stroke-width="1.5"/>`;
     const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">` + edge + (await timeline.svg(t)) + timeline.footer(t) + `</svg>`;
     const tv = Math.min(t, duration - 0.001), [video, glow] = await Promise.all([videoAt(tv), light?.at(tv)]);
     return sharp({ create: { width: W, height: H, channels: 3, background: colors.ground } }).composite([
       ...(glow ? [glow] : []),
-      { input: video, raw: { width: WINDOW.w, height: WINDOW.h, channels: 4 }, left: WINDOW.x, top: WINDOW.y },
+      { input: video, raw: { width: WINDOW.w, height: WINDOW.h, channels: 4 }, left: WINDOW.x, top: tl.pictureY },
       { input: Buffer.from(svg), left: 0, top: 0 },
       ...(mark ? [{ input: mark.png, left: tl.x1 - mark.w, top: Math.round(FOOTER.y - FOOTER.size * 0.36 - mark.h / 2) }] : []),
     ]).removeAlpha().raw().toBuffer();

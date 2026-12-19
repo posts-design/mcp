@@ -147,6 +147,7 @@ decodes anything.
 | `transitions` | seconds where a dissolve or wipe tab sits over an edit |
 | `lanes` | `[{ name, stem, clips: [[start, end, label, stem?], …] }, …]`, one audio track each |
 | `acts` | `[{ start, title }, …]`, the footer’s numbered acts |
+| `parts` | `false` (default), `true` (Parts row + one audio track) or `"compact"` (full-width filmstrip + up to two tracks); details below |
 | `pullBack`, `hold` | when the timeline pulls back to the whole film (before its own end card or legal text), and how long that holds (default 1.2 s) |
 | `end` | `{ line: [one or two lines], posts: [at least 3] }`, the end scene |
 | `avatar`, `markKey` | the brand’s mark, and `black` or `white` keying |
@@ -154,6 +155,13 @@ decodes anything.
 | `aspect` | `4:5` (default) or `9:16` |
 | `style` | `{ ground, accent, light }`, each optional: a background colour, an accent for what is playing, and the ambient light (`true` or a strength) |
 | `url`, `_note`, `_…` | anything for your own records |
+
+**`parts` layouts.** Set `"parts": "compact"` for a full-width filmstrip with each act’s `role` and `title` drawn over
+the shots and up to two audio tracks (`lanes`; more are refused). It hides track headers, the numbered footer and the
+corner brand mark. Set `"parts": true` for a separate Parts row showing each act’s `role` and optional `action`
+(defaults to the act’s `title`), with exactly one audio track. In both layouts, every act needs a short `role` (such
+as `Hook` or `Demo`), the first act must start at `0`, and act start times must be distinct and increasing. To draw
+the original waveform, put the full mix as `mix.wav` in the stems folder and set `"stem": "mix"` on that lane.
 
 ## Layered sound
 

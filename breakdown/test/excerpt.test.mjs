@@ -18,6 +18,15 @@ test("times shift into the stretch; items outside are dropped and items across a
   parseSpec(out);
 });
 
+test("a partial chapter retains its role and action when cut into an excerpt", () => {
+  const raw = example();
+  raw.parts = true;
+  raw.lanes = raw.lanes.slice(0, 1);
+  raw.acts = [{ start: 0, title: "A", role: "Hook" }, { start: 4, title: "B", role: "Demo", action: "Edit live" }];
+  const out = excerptSpec(raw, { from: 6, pull: 20, to: 22 });
+  assert.deepEqual(parseSpec(out).acts, [{ ...raw.acts[1], start: 0 }]);
+});
+
 test("the bar grid keeps its phase", () => {
   const raw = example(), out = excerptSpec(raw, { from: 7, pull: 20, to: 22 }), bar = 240 / raw.bpm;
   const phase = (x) => ((x % bar) + bar) % bar;

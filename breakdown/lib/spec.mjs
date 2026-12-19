@@ -8,7 +8,7 @@ const RULERS = ["bars", "seconds"];
 const ASPECTS = ["4:5", "9:16"];
 const MARK_KEYS = ["black", "white"];
 const KNOWN = new Set(["source", "stems", "cover", "bpm", "barAnchor", "ruler", "gainDb", "aspect", "avatar", "markKey", "url",
-  "pullBack", "hold", "acts", "shots", "transitions", "lanes", "end", "style"]);
+  "pullBack", "hold", "acts", "parts", "shots", "transitions", "lanes", "end", "style"]);
 const STYLE_KEYS = ["ground", "accent", "light"];
 const isHex = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
 const MIN_END_POSTS = 3;
@@ -34,6 +34,7 @@ export function parseSpec(raw) {
 
   const ruler = optional("ruler", (v) => RULERS.includes(v), `one of ${RULERS.join(", ")}`, "bars");
   const spec = {
+    parts: optional("parts", (v) => typeof v === "boolean" || v === "compact", 'true, false or "compact"', false),
     source: need("source", isText, "the film's file"),
     stems: need("stems", isText, "the folder of stems"),
     cover: need("cover", (v) => isNum(v) && v >= 0, "the second shown as frame 0"),
@@ -63,7 +64,13 @@ export function parseSpec(raw) {
   else raw.acts.forEach((a, i) => {
     if (!a || !isNum(a.start) || a.start < 0 || !isText(a.title)) return fail(`acts[${i}]: expected { start, title }`);
     if (i > 0 && a.start < raw.acts[i - 1]?.start) fail(`acts[${i}]: starts before the act above it`);
-    spec.acts.push({ start: a.start, title: a.title });
+    if (spec.parts) {
+      if (!isText(a.role)) fail(`acts[${i}]: parts need a role`);
+      if (a.action !== undefined && !isText(a.action)) fail(`acts[${i}]: expected a short action`);
+      if (i === 0 && a.start !== 0) fail("parts must start at zero");
+      if (i && a.start === raw.acts[i - 1]?.start) fail("parts must start at different times");
+    }
+    spec.acts.push({ start: a.start, title: a.title, ...(spec.parts ? { role: a.role, action: a.action ?? a.title } : {}) });
   });
 
   spec.lanes = [];
@@ -80,6 +87,8 @@ export function parseSpec(raw) {
     spec.lanes.push({ name: l.name, stem: l.stem, clips });
   });
 
+  if (spec.parts === true && spec.lanes.length !== 1) fail("parts require one audio track");
+  if (spec.parts === "compact" && spec.lanes.length > 2) fail("compact parts support up to two audio tracks");
   spec.end = null;
   if (raw.end !== undefined) {
     const e = raw.end, line = e?.line, posts = e?.posts;

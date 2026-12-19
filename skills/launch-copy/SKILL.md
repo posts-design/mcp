@@ -28,14 +28,16 @@ message and say so.
 Search results already carry each post's `caption` and `captionFacts` (characters, words, lines, `firstLine` as the
 hook, hashtags, mentions, emoji, links), so one page of results is the material: no need to open posts.
 
-If the person's brand is in the library, its earlier posts set their voice: search with `brand` set to it, an empty
-`query` and `limit: 10` (nothing back means it isn't in the library, and costs nothing). Then call `search_references`
-with `limit: 5` and no filter: the product's category and the feature as `query` ("recurring invoices for freelancers",
-without launch words like "now available"), and in `alsoQueries` the kind of launch ("a new feature for a payments
-product") and one more phrasing; their results come back under `also`. Only posts with a `caption` count. Results past
-`total` are looser matches (`matched` says how): keep one only when it announces the same kind of thing for a similar
-customer, not when it just shares a word. If a result is saved to a file, take the captions from the file rather than
-searching again.
+For a named brand, call `search_references` with `brand` and `limit: 10`. Browse with an empty `query` for general voice.
+Keep the requested `format` and put any topic in `query`. Set `category` to `custom-feature` for new features,
+`feature-update` for updates or `announcement` for product launches. Use a caption for the brand's voice
+only when `brand.name` matches and `postedBy.officialForBrand` is true. Keep other accounts (false) and unknown
+authorship (missing) separate. If no official caption fits, use the person's own copy.
+
+For general examples, search with `limit: 5` and the product and feature in `query` ("recurring invoices
+for freelancers"). Keep the requested format and kind of post and use up to two more phrasings of the same
+topic in `alsoQueries`. Only count posts with a `caption` that fit the request. Check looser matches
+(`matched`) for the same kind of news and audience. Reuse captions saved to a file.
 
 ## 3. Read the pattern
 

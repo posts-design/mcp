@@ -1,11 +1,11 @@
 # posts.design MCP
 
-Connect your agent to [posts.design](https://posts.design) and get back directions, examples and
-breakdowns to nail your next post’s design. posts.design is a hand-picked gallery of 5,000+ real social posts (including launches and carousels) from 1,000+ brands, plus 1,000+ OG images and 1,000+ X headers. Search by brand, category, tone, style, OG page type or header style.
+This is a design inspiration MCP server for Claude Code, Grok Build, Codex and ChatGPT: your agent searches real launch posts, OG images and X headers from posts.design by brand, category, tone and style. Connect your agent to [posts.design](https://posts.design) and get back directions, examples and
+breakdowns to nail your next post’s design. posts.design is a hand-picked gallery of 5,000+ real social posts (including launches and carousels) from 1,000+ brands, plus 1,000+ OG images and 1,000+ X headers.
 
-Every skill works on a free account (100 credits a month, plus one video opened in full each month); on Free, the remake-video
-skill remakes that one video. Pro, the paid plan, adds breakdowns, scene tools and remakes for any video, plus full launch
-playbooks. A tool that needs a plan says so when you reach it.
+Every skill works on a free account: 100 credits a month and 1 full video breakdown a month for your agent. Pro, the paid
+plan, adds access to all scenes, frames and sounds, plus full launch playbooks. A tool that needs a plan says so when you
+reach it.
 
 <p>
   <img src="https://raw.githubusercontent.com/posts-design/mcp/main/skills/remake-video/examples/sunray.gif" width="49%" alt="A 16:9 remake for posts.design: a chat with an agent that answers with three dark launch videos">
@@ -19,8 +19,8 @@ Two launch videos from the gallery, remade for posts.design with the [remake-vid
 - **Server URL:** `https://posts.design/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth with your posts.design account, or a personal key from
   [Settings → MCP](https://posts.design/settings?section=mcp)
-- **Cost:** 100 credits a month on a free account, 1,000 with [Pro](https://posts.design/pricing). Each read costs one credit; `get_my_access`, `list_playbooks`, changes to Saves and collections, identical repeats, failures and empty results use no credits. Video breakdowns and
-  remakes come with Pro; a free account opens one video in full each month
+- **Cost:** 100 credits a month on a free account, 1,000 with [Pro](https://posts.design/pricing). Each read costs one credit; `get_my_access`, `list_playbooks`, changes to Saves and collections, identical repeats, failures and empty results use no credits. Pro gives access to all
+  scenes, frames and sounds; a free account gets 1 full video breakdown a month for your agent
 
 ## What you can ask for
 
@@ -120,7 +120,7 @@ Once connected, ask your agent to call `get_my_access` to confirm.
 
 | Tool | Title | What it does | Plan |
 |---|---|---|---|
-| `search_references` | Search references | Search the published library by what you’re making: a launch video, a hiring post, an OG image. Filters by format, category, style, colour and brand, with one numbered picture of the page’s covers | Free |
+| `search_references` | Search references | Search launch posts, OG images and X headers by query or brand. Filter posts by format, category, style and colour, and X headers by subject (in ChatGPT, include the subject in your query) | Free |
 | `get_reference` | Get reference | Open one post, OG image or X header: attribution, dates, classification and all its media links, plus a video’s stills at its shot changes | Free |
 | `get_trends` | Get library trends | What is rising in launch posts: each category, style, colour, format, shape and tone’s share of recent weeks against the weeks before, with the most-viewed posts to open | Free |
 | `search_saved_references` | Search saves | Search or list everything you’ve saved on posts.design | Free |
@@ -143,6 +143,7 @@ Once connected, ask your agent to call `get_my_access` to confirm.
 | `get_video_scenes` | Video scenes | Every scene of a video with its time range, stills and the beats over it | Pro |
 | `get_scene_frames` | Scene frames | Stills across one scene, as images in time order | Pro |
 | `get_scene_clip` | Scene clip | A short silent MP4 of one scene, as a link that expires in an hour | Pro |
+| `search_moments` | Search moments | Find one look or moment across many launch videos, such as title clips, logo reveals and end cards, with its time range and a link that opens the video there: up to 5 videos a search on Free, every page on Pro | Free |
 | `get_playbook` | Get launch playbook | One launch format in full: a beat sheet with timings, checks and real launches to study | Pro |
 
 On a free account, one video a month opens in full with the four video tools, the first one you read that month; other videos and `get_playbook` reply that they need Pro with a link, and use no credits.
@@ -165,7 +166,7 @@ reads it makes use credits as usual.
 
 ## Skills
 
-The Claude Code plugin brings twelve skills. Each one takes your agent from a request to a finished result, using the
+The Claude Code plugin brings the skills below. Each one takes your agent from a request to a finished result, using the
 server for references. Your agent picks one when your request fits, or run it yourself as a slash command, such as
 `/posts-design:launch-brief`. In other agents, copy a skill’s folder into your agent’s skills. With the plugin, you
 don’t need the starter prompts above: the first three skills are fuller versions of them.
@@ -178,13 +179,12 @@ don’t need the starter prompts above: the first three skills are fuller versio
 | [launch-brief](skills/launch-brief/SKILL.md) | A brief from a one-line idea | One committed look, moves worth copying and numbered beats, each from a real launch | Exact moments from video breakdowns, scenes up close and a full playbook |
 | [launch-copy](skills/launch-copy/SKILL.md) | The caption for your launch post | Three drafts shaped like real launch captions, or edits to yours | 10× the credits, for wider searches |
 | [og-image](skills/og-image/SKILL.md) | A link preview image for a page | A direction from real OG images, built in your project | 10× the credits, for wider searches |
-| [x-header](skills/x-header/SKILL.md) | An X profile header | A direction from real brand headers, made at 1500×500 | 10× the credits, for wider searches |
+| [x-header](skills/x-header/SKILL.md) | An X profile header | A direction from real brand headers, made at 3000×1200 (5:2) | 10× the credits, for wider searches |
 | [brand-taste](skills/brand-taste/SKILL.md) | The look of a brand or style you like, as code | Its colours, fonts, type scale and signature moment, rebuilt as live HTML and CSS in your project | Timed beats, cuts and motion from video breakdowns |
 | [creative-process](skills/creative-process/SKILL.md) | To be walked through a launch design from a blank page | Real references shown as pictures, a close copy of the one you like, every detail made yours, then the files to post | Breakdowns for any video, not only your one free video a month |
 | [sound-breakdown](https://github.com/posts-design/mcp/blob/main/skills/sound-breakdown/SKILL.md) | A sound breakdown of a video you give it | The video over an editor’s timeline of itself, rendered on your machine | Scene times and beats for any video in the library |
 | [layered-sound](https://github.com/posts-design/mcp/tree/main/skills/layered-sound) | Music for your video, from a track you hold the rights to | The track’s instruments entering and leaving with the story, with accents, mixed on your machine | The landing and the logo timed to a launch video you like |
 | [remake-video](https://github.com/posts-design/mcp/tree/main/skills/remake-video) | A launch video for your product, after one you like | That video remade shot by shot in your brand, rendered on your machine | Any video in the library, not only your one free video a month |
-| [rebuild-video](https://github.com/posts-design/skills/tree/main/rebuild-video) | Your own video as code | The same video rebuilt frame by frame in HTML, ready to edit its words, colours, size or language and render again | Nothing extra: it works on your own video |
 
 For the best OG images and headers, run those skills in your project, or give your agent the brand’s font files, its
 logo as SVG and a real screenshot of the product.

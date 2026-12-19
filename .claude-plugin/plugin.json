@@ -1,8 +1,8 @@
 {
   "name": "posts-design",
   "displayName": "posts.design",
-  "description": "Plan launch posts, OG images, X headers and launch videos from real examples across 1,000+ brands on posts.design. Needs a posts.design account: Free includes 100 credits and one full video a month; paid plans add more credits, breakdowns for any video, playbooks and collections. Eight skills turn results into directions, briefs, captions, assets and video plans.",
-  "version": "1.6.0",
+  "description": "Plan launch posts, OG images, X headers and launch videos from real examples across 1,000+ brands on posts.design. Needs a posts.design account: Free includes 100 credits and one full video a month; paid plans add more credits, breakdowns for any video, playbooks and collections. The plugin's skills turn results into directions, briefs, captions, assets and video plans.",
+  "version": "1.7.0",
   "author": {
     "name": "posts.design",
     "url": "https://posts.design"
@@ -21,7 +21,7 @@
     "video",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://posts.design/privacy",
   "termsOfServiceUrl": "https://posts.design/terms",
   "documentationUrl": "https://github.com/posts-design/mcp/tree/main/claude-directory#readme"

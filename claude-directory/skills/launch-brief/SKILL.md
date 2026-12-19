@@ -33,10 +33,15 @@ about the look, choose the most striking look that could carry the subject, not 
 
 ## 3. Ground the look: five stills from one aesthetic
 
-When the idea names a brand, list its posts first: `search_references` with `brand` set to it, `limit: 10` and an empty
-`query` (filters are strict, so `brand` with a descriptive query usually finds nothing). Then search without `brand`,
-with `limit: 5`, the look as `query` and up to two more phrasings in `alsoQueries`, adding `tone` or `style` when they
-fit; try `collection: "og-images"` or `"headers"` when their stills fit better (a header's image is `image.url`). Pick
+For a named brand, start with `search_references`, `brand` and `limit: 10`. For “like Stripe” you can browse with
+an empty `query`. Keep the requested `format` and put any topic in `query`. Set `category` to `custom-feature`
+for new features, `feature-update` for updates or `announcement` for product launches. Attribute a post to the brand
+only when `brand.name` matches and `postedBy.officialForBrand` is true. Separate other accounts (false) from
+unknown authorship (missing).
+
+When other sources are welcome, search for the look with `limit: 5` and up to two more phrasings in `alsoQueries`.
+Keep any required filters and topic. Use `collection: "og-images"` or `"headers"` when those fit the request.
+If none fit, say so. Pick
 up to five that each do one job: overall look, palette, material or surface, composition, one detail; fewer is fine when
 only some fit. Never blend two aesthetics; if a second keeps winning, switch to it wholesale. Results past `total` are
 looser matches (`matched` says how), and all of them can be: say when the stills are only loose fits. If your tools can
@@ -45,9 +50,9 @@ say you haven't seen them. Keep each result's full `key.id`: a shortened one fai
 
 ## 4. Ground the motion (skip it for a still post)
 
-Find three launch videos whose moves are worth copying, even on a different subject: the main move, the turn, and the
-exit or camera. Search for them in one call with `format: "video"`, `limit: 5`, the main move as `query` and the turn
-and the exit as `alsoQueries` (or `brand` and an empty `query` when a brand is named).
+Find up to three videos for the main move, turn and exit or camera. Search once with `format: "video"` and
+`limit: 5`. Keep any required brand, category and topic from step 3. Use `query` and `alsoQueries` for the
+different moves within those constraints. Say which moves lack a matching reference.
 
 On Pro or Team, read `get_video_breakdown` for each whose `video.hasBreakdown` is true and take an exact time range from its
 beats; `get_video_scenes` and `get_scene_frames` show a move up close; spend a credit there only for a move you will
