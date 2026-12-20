@@ -95,8 +95,9 @@ x-header for a still.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
-  (`type: "missing"`) naming only what is missing, never your person's brief.
+- Never call `report_problem` on your own. If posts.design is missing a brand, format or breakdown the task needs,
+  tell your person, and send a one-line `report_problem` (`type: "missing"`) only if they ask or say yes when you
+  offer; name only what is missing, never your person's brief.
 - `list_playbooks` (free) lists formats for a launch film and a raise announcement; when one fits the idea, its
   `useWhen` and runtime shape the beats, and on Pro or Team `get_playbook` gives its full beat sheet.
 - Adapted from Stewdio's [blank-page](https://github.com/StewdioAI/blank-page) skill, MIT License, Copyright (c) 2026

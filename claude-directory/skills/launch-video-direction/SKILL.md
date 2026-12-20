@@ -89,7 +89,8 @@ Cite every reference with its posts.design link and its original source.
   `get_my_access`'s `reconnect` matters only when they want to save references.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
-  (`type: "missing"`) naming only what is missing, never your person's brief.
+- Never call `report_problem` on your own. If posts.design is missing a brand, format or breakdown the task needs,
+  tell your person, and send a one-line `report_problem` (`type: "missing"`) only if they ask or say yes when you
+  offer; name only what is missing, never your person's brief.
 - Breakdowns describe sampled stills and name the stretches they never saw: never claim to have watched a video, and
   don't describe an unseen stretch.

@@ -137,7 +137,7 @@ Once connected, ask your agent to call `get_my_access` to confirm.
 | `share_collection` | Share collection link | Make a public, read-only link to a team collection, when you ask: anyone with the link can see it | Team |
 | `unshare_collection` | Stop sharing collection | Turn off a team collection’s public link for everyone, when you ask | Team |
 | `get_my_access` | My access and credits | Show what this connection may read and how many credits are left | Free |
-| `report_problem` | Report a problem | Send a one-line report to the posts.design team when a tool fails, something is missing, or an output is confusing; uses no credits | Free |
+| `report_problem` | Report a problem | Opt-in: send a one-line report to the posts.design team when a tool fails, something is missing or an output is confusing. Sent only when you ask or say yes when your agent offers; uses no credits | Free |
 | `list_playbooks` | List launch playbooks | List the formats for a launch video or a raise announcement, with when to use each and its runtime | Free |
 | `get_video_breakdown` | Video breakdown | How a video is directed: structure, hook, timed beats, type, colour, end card and what to borrow, each tied to a still ([example](https://github.com/posts-design/mcp/tree/main/direction-breakdowns)) | Pro |
 | `get_video_scenes` | Video scenes | Every scene of a video with its time range, stills and the beats over it | Pro |

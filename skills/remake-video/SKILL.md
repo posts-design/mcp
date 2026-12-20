@@ -156,6 +156,7 @@ watch it once in real time before posting.
 - A `notice` on a result or a `message` on a refusal is written for your person: pass it on in a sentence with its link.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
-  (`type: "missing"`) naming only what is missing, never your person's brief.
+- Never call `report_problem` on your own. If posts.design is missing a brand, format or breakdown the task needs,
+  tell your person, and send a one-line `report_problem` (`type: "missing"`) only if they ask or say yes when you
+  offer; name only what is missing, never your person's brief.
 - Never claim to have watched the reference: you read its scenes and stills.

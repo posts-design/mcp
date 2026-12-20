@@ -260,8 +260,9 @@ The canvas is light grey; for a dark source set, in `<head>`:
   your person.
 - `rate_limited` or `in_progress` carry `retryAfterSeconds`: wait that long, then retry once. Run reads one after
   another, not all at once.
-- If posts.design is missing a brand, format or breakdown the task needs, file a one-line `report_problem`
-  (`type: "missing"`) naming only what is missing, never your person's brief.
+- Never call `report_problem` on your own. If posts.design is missing a brand, format or breakdown the task needs,
+  tell your person, and send a one-line `report_problem` (`type: "missing"`) only if they ask or say yes when you
+  offer; name only what is missing, never your person's brief.
 - Adapted from [extract-taste](https://github.com/ibelick/skills/tree/main/skills/extract-taste) in ibelick/skills,
   MIT License, Copyright (c) 2026 Julien Thibeaut; `measure.mjs` and `canvas/` are its files, and the notice is in
   `LICENSE-extract-taste.txt` beside this file.

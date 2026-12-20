@@ -53,7 +53,7 @@ give Claude the brand’s font files, its logo as SVG and a real screenshot of t
 | `get_my_access` | Show what this connection may read and how many credits are left | Free |
 | `search_saved_references`, `get_saved_reference`, `get_saved_asset` | Search your saves, open one, read one of its assets | Free |
 | `save_reference`, `unsave_reference` | Save a reference to your Saves, or remove it, when you ask | Free |
-| `report_problem` | Send posts.design a one-line report about a tool that failed, misled Claude or lacked what you asked for. Offered on some accounts only | Free |
+| `report_problem` | Opt-in: send posts.design a one-line report about a tool that failed, misled Claude or lacked what you asked for. Sent only when you ask or say yes when Claude offers | Free |
 | `get_video_breakdown`, `get_video_scenes`, `get_scene_frames`, `get_scene_clip` | How a video is directed, its scenes, stills across a scene, a short silent clip of a scene | One video a month on Free; any video on Pro or Team |
 | `get_playbook` | One launch format in full: beat sheet with timings, checks and real launches to study | Pro or Team |
 | `list_collections`, `get_collection`, `create_collection`, `rename_collection`, `add_to_collection`, `remove_from_collection` | Read and change your collections, when you ask | Pro or Team |
@@ -72,9 +72,10 @@ month (UTC).
   opened in full each month, until you delete your account.
 - **Searches:** posts.design keeps the text of Pro and agent searches for up to 30 days, with no account identifier, to
   improve search results.
-- **Problem reports:** where `report_problem` is offered, the type of problem, the tool and a one-line summary the agent is
-  asked to write without your words or files reach posts.design and are kept with your account for 90 days. Up to 5
-  bug-report summaries a day are also forwarded to posts.design on Telegram.
+- **Problem reports:** opt-in, sent only when you ask for one or agree when Claude offers (nothing is sent by default).
+  When you choose to send one, the type of problem, the tool and a one-line summary the agent is asked to write without
+  your words or files reach posts.design and are kept with your account for 90 days. Up to 5 bug-report summaries a day
+  are also forwarded to posts.design on Telegram.
 - **Links:** links to posts.design pages in results go through posts.design/m/ and open the page with `utm_source=mcp`, so
   visits that come from Claude can be counted.
 - **Your data:** [privacy policy](https://posts.design/privacy) and [terms](https://posts.design/terms).
