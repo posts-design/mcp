@@ -70,8 +70,10 @@ month (UTC).
   references out of collections. With a team, Claude can also make a team collection’s public link or turn it off. It can’t
   post, pay, or delete a collection or your account. posts.design keeps a 90-day record of each change (the tool, target and time). On Free, it also records which video you
   opened in full each month, until you delete your account.
-- **Searches:** posts.design keeps the text of Pro and agent searches for up to 30 days, with no account identifier, to
-  improve search results.
+- **Searches:** the words Claude searches with are used only to find results and are not saved. To make an identical
+  repeat free, posts.design keeps a hashed fingerprint of each request, not its words. Per account, it counts tool
+  calls, credits spent and which library posts are shown and opened (plus anonymous totals like word count and whether
+  a search matched) to track credits and improve results.
 - **Problem reports:** opt-in, sent only when you ask for one or agree when Claude offers (nothing is sent by default).
   When you choose to send one, the type of problem, the tool and a one-line summary the agent is asked to write without
   your words or files reach posts.design and are kept with your account for 90 days. Up to 5 bug-report summaries a day
